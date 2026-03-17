@@ -1,0 +1,47 @@
+{
+  "recommended_state_shape": {
+    "activeSessonId": "550e8400-e29b-41d4-a716-446655440000",
+    "sessions": {
+      "550e8400-e29b-41d4-a716-446655440000": {
+        "id": "550e8400-e29b-41d4-a716-446655440000",
+        "title": "Trip Planning",
+        "createdAt": "2026-03-09T10:00:00.000Z",
+        "updatedAt": "2026-03-09T10:05:00.000Z",
+        "messages": [
+          {
+            "id": "msg-001",
+            "role": "user",
+            "content": "Help me plan a trip to Japan",
+            "timestamp": "2026-03-09T10:00:00.000Z"
+          },
+          {
+            "id": "msg-002",
+            "role": "assistant",
+            "content": "I'd be happy to help you plan a trip to Japan! ...",
+            "timestamp": "2026-03-09T10:00:05.000Z"
+          }
+        ]
+      },
+      "660e8400-e29b-41d4-a716-446655440001": {
+        "id": "660e8400-e29b-41d4-a716-446655440001",
+        "title": "Code Review",
+        "createdAt": "2026-03-09T11:00:00.000Z",
+        "updatedAt": "2026-03-09T11:02:00.000Z",
+        "messages": []
+      }
+    }
+  },
+  "localStorage_key": "chat_sessions_v1",
+  "generated_files": [
+    "src/utils/chatStorage.js",
+    "src/reducers/sessionsReducer.js",
+    "src/hooks/useChatSessions.js"
+  ],
+  "component_suggestions": [
+    "SessionSidebar — lists all sessions, handles create/delete/switch",
+    "ChatWindow — renders the active session's MessageList and MessageInput",
+    "MessageList — maps messages to Message components",
+    "MessageInput — controlled textarea with submit handler"
+  ],
+  "status": "success"
+}

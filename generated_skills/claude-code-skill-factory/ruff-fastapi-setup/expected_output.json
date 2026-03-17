@@ -1,0 +1,24 @@
+{
+  "status": "success",
+  "ruff_installed": true,
+  "pyproject_updated": true,
+  "ruff_config_written": true,
+  "auto_fix": {
+    "files_modified": ["app/main.py", "app/routers/users.py"],
+    "violations_fixed": 14,
+    "rules_triggered": ["I001", "F401", "UP007", "B006"]
+  },
+  "format": {
+    "files_reformatted": ["app/main.py", "app/models/user.py"],
+    "files_already_compliant": 8
+  },
+  "remaining_violations": [
+    {
+      "file": "app/routers/items.py",
+      "line": 42,
+      "rule": "B904",
+      "message": "Within an except clause, raise exceptions with `raise ... from err`"
+    }
+  ],
+  "summary": "Ruff setup complete. 2 files auto-fixed, 2 files reformatted, 1 violation requires manual attention."
+}

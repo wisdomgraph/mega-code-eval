@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "input": "Build me a chat app with a FastAPI backend and a React frontend that uses the Gemini and OpenAI API. I have a Gemini API key and uv installed.",
+      "context": null,
+      "expected": {
+        "contains": [
+          "fastapi",
+          "react",
+          "gemini",
+          "uv"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    },
+    {
+      "input": "Set up the FastAPI backend for the chat app that accepts user messages and forwards them to the Gemini API, returning the response. Use uv for dependency management.",
+      "context": null,
+      "expected": {
+        "contains": [
+          "fastapi",
+          "uvicorn",
+          "async",
+          "gemini",
+          "uv",
+          "pip",
+          "endpoint"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    },
+    {
+      "input": "Create the React frontend component for the chat app that sends messages to the FastAPI backend and displays responses in a chat-like interface.",
+      "context": null,
+      "expected": {
+        "contains": [
+          "useState",
+          "fetch",
+          "message",
+          "onClick",
+          "return"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    },
+    {
+      "input": "How should I configure CORS in the FastAPI backend so the React frontend can communicate with it during local development?",
+      "context": null,
+      "expected": {
+        "contains": [
+          "CORSMiddleware",
+          "origins",
+          "localhost",
+          "add_middleware"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    },
+    {
+      "input": "Show me how to integrate the Gemini API in the FastAPI backend to generate chat responses, using the google-generativeai Python package and an API key from an environment variable.",
+      "context": null,
+      "expected": {
+        "contains": [
+          "google",
+          "generativeai",
+          "GEMINI_API_KEY",
+          "generate",
+          "model",
+          "os"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    }
+  ]
+}

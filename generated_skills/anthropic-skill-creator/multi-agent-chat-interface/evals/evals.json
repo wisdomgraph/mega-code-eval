@@ -1,0 +1,48 @@
+{
+  "skill_name": "multi-agent-chat",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "I have a React + FastAPI chat app that uses Gemini. I want to add a sidebar with multiple AI agents — like a nutritionist and a general assistant — each with their own system prompt. Users should be able to switch between them and each agent should keep its own chat history.",
+      "expected_output": "Full implementation across backend (agent config, API endpoint, chat route changes) and frontend (sidebar component, per-agent conversation state, localStorage persistence)",
+      "files": [],
+      "assertions": [
+        {"name": "backend-agents-file", "check": "An agents config file exists defining at least 2 agents with system prompts"},
+        {"name": "agent-api-endpoint", "check": "A GET endpoint for listing agents is implemented"},
+        {"name": "chat-accepts-agent-id", "check": "The chat request model accepts an agent_id parameter"},
+        {"name": "system-prompt-wired", "check": "Agent system prompt is passed to the LLM service"},
+        {"name": "sidebar-component", "check": "Sidebar component renders clickable agent tabs"},
+        {"name": "per-agent-history", "check": "Conversations tagged with agentId and filtered per agent"},
+        {"name": "localstorage-persistence", "check": "Conversations persisted to localStorage"}
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "My chat app has a React frontend and Python FastAPI backend using Gemini. Right now it's just one chatbot. I want to give it different personalities the user can pick from — like a coding helper, a writing coach, and a general one.",
+      "expected_output": "Agent definitions with system prompts for coding helper, writing coach, and general assistant, plus frontend UI for switching between them",
+      "files": [],
+      "assertions": [
+        {"name": "backend-agents-file", "check": "An agents config file exists defining agents with system prompts"},
+        {"name": "correct-personas", "check": "Defines coding helper, writing coach, and general agent"},
+        {"name": "agent-api-endpoint", "check": "A GET endpoint for listing agents is implemented"},
+        {"name": "chat-accepts-agent-id", "check": "Chat request accepts agent_id parameter"},
+        {"name": "system-prompt-wired", "check": "Agent system prompt is passed to the LLM service"},
+        {"name": "sidebar-component", "check": "Sidebar renders clickable agent tabs"},
+        {"name": "per-agent-history", "check": "Conversations tagged with agentId and filtered per agent"},
+        {"name": "localstorage-persistence", "check": "Conversations persisted to localStorage"}
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I already have agents defined in my backend with system prompts, but my frontend doesn't have a way to switch between them. I need a sidebar component that shows the available agents and lets users pick one. Each agent should have separate conversation history stored in localStorage.",
+      "expected_output": "Frontend-focused implementation: sidebar component with agent tabs, per-agent conversation filtering, localStorage persistence. Should detect existing backend and skip redundant backend work.",
+      "files": [],
+      "assertions": [
+        {"name": "sidebar-component", "check": "Sidebar component renders clickable agent tabs"},
+        {"name": "per-agent-history", "check": "Conversations tagged with agentId and filtered per agent"},
+        {"name": "localstorage-persistence", "check": "Conversations persisted to localStorage"},
+        {"name": "respects-existing-backend", "check": "Does not redundantly recreate agent definitions or backend routes"}
+      ]
+    }
+  ]
+}

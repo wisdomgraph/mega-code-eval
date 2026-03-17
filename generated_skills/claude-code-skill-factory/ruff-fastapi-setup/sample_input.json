@@ -1,0 +1,7 @@
+{
+  "project_root": "./my-fastapi-app",
+  "dry_run": false,
+  "exclude_dirs": ["alembic", "migrations"],
+  "first_party_packages": ["app"],
+  "existing_ruff_config": false
+}

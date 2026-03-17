@@ -1,0 +1,81 @@
+{
+  "cases": [
+    {
+      "input": "How should I structure the React state to support multiple chat sessions, each with their own message history, and allow switching between them?",
+      "context": null,
+      "expected": {
+        "contains": [
+          "useState",
+          "currentSession",
+          "messages",
+          "sessionId"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    },
+    {
+      "input": "How do I persist the chat sessions so they survive a page refresh without a backend?",
+      "context": null,
+      "expected": {
+        "contains": [
+          "localStorage",
+          "JSON.stringify",
+          "JSON.parse",
+          "useEffect"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    },
+    {
+      "input": "Write a React component that renders a sidebar listing all chat sessions and lets the user click to switch between them or create a new session.",
+      "context": null,
+      "expected": {
+        "contains": [
+          "onClick",
+          "map",
+          "session",
+          "new",
+          "setCurrentSession"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    },
+    {
+      "input": "How do I load saved chat sessions from localStorage when the app first mounts, and auto-save whenever the sessions change?",
+      "context": null,
+      "expected": {
+        "contains": [
+          "useEffect",
+          "localStorage.getItem",
+          "localStorage.setItem",
+          "mount"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    },
+    {
+      "input": "Show me how to implement deleting a chat session from the sidebar, updating both the state and localStorage, and switching to another session if the active one is deleted.",
+      "context": null,
+      "expected": {
+        "contains": [
+          "delete",
+          "filter",
+          "localStorage",
+          "currentSession",
+          "setState"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    }
+  ]
+}

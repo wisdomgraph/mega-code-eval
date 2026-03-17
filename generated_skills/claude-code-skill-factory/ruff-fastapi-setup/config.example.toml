@@ -1,0 +1,45 @@
+# config.example.toml
+# Copy the blocks below into your pyproject.toml.
+# Adjust known-first-party and exclude to match your project layout.
+
+[tool.ruff]
+line-length = 88
+exclude = [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "alembic",        # remove if you do not use Alembic
+    "migrations",     # remove if you do not have a migrations folder
+]
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "B",      # flake8-bugbear (includes async pitfall rules)
+    "UP",     # pyupgrade (modernise type hints, etc.)
+    "ASYNC",  # flake8-async (flag blocking I/O in async functions)
+    "RUF",    # Ruff-native quality rules
+]
+ignore = [
+    # Docstring rules — remove entries as your project matures
+    "D100",  # Missing docstring in public module
+    "D101",  # Missing docstring in public class
+    "D102",  # Missing docstring in public method
+    "D103",  # Missing docstring in public function
+    "D104",  # Missing docstring in public package
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Ignore ASYNC rules in test files (sync test helpers are common)
+"tests/**" = ["ASYNC"]
+
+[tool.ruff.lint.isort]
+# Set to the name of your top-level application package
+known-first-party = ["app"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

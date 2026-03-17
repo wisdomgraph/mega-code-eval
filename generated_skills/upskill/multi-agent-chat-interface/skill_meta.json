@@ -1,0 +1,88 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "generated_by": "sonnet",
+    "generated_at": "2026-03-09T00:52:48.320605Z",
+    "source_task": "I have a React + FastAPI chat app using Gemini and OpenAI. I want to add multiple AI agents in the sidebar (General, Nutrition, Weekend Planner, and Food Suggester) that each have their own system prompt. The user should be able to switch between them",
+    "test_pass_rate": 0.6,
+    "license": null,
+    "compatibility": null
+  },
+  "tests": [
+    {
+      "input": "How should I structure the FastAPI backend to support multiple AI agents, each with their own system prompt, for my Gemini-based chat app?",
+      "context": null,
+      "expected": {
+        "contains": [
+          "system_prompt",
+          "agent",
+          "endpoint",
+          "FastAPI"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    },
+    {
+      "input": "Show me how to create a React sidebar component that lists multiple AI agents (General, Nutrition, Weekend Planner, and Food Suggester) and lets the user switch between them.",
+      "context": null,
+      "expected": {
+        "contains": [
+          "sidebar",
+          "onClick",
+          "agent",
+          "useState"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    },
+    {
+      "input": "How do I design the API request so the selected agent's system prompt is sent to the Gemini model when the user sends a chat message?",
+      "context": null,
+      "expected": {
+        "contains": [
+          "system_prompt",
+          "agent",
+          "Gemini",
+          "request"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    },
+    {
+      "input": "How should I store and manage the agent configurations (name, description, system prompt) on the backend so I can easily add new agents later?",
+      "context": null,
+      "expected": {
+        "contains": [
+          "agent",
+          "system_prompt",
+          "name",
+          "config"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    },
+    {
+      "input": "How do I maintain separate conversation histories for each agent so switching agents doesn't mix up the chat context in my React + FastAPI app?",
+      "context": null,
+      "expected": {
+        "contains": [
+          "conversation",
+          "history",
+          "agent",
+          "state"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    }
+  ]
+}

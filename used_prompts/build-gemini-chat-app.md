@@ -1,0 +1,1 @@
+Build me a chat app with a FastAPI backend and a React frontend that uses the Gemini and OpenAI API. I have a Gemini API key and uv installed.

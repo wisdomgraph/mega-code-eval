@@ -1,0 +1,79 @@
+{
+  "cases": [
+    {
+      "input": "How do I add Ruff as a dev dependency to my FastAPI project using uv?",
+      "context": null,
+      "expected": {
+        "contains": [
+          "uv",
+          "add",
+          "ruff",
+          "--dev"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    },
+    {
+      "input": "Show me the pyproject.toml configuration for Ruff with FastAPI-appropriate settings, including line length of 120 and enabling isort rules.",
+      "context": null,
+      "expected": {
+        "contains": [
+          "[tool.ruff]",
+          "line-length",
+          "select",
+          "I"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    },
+    {
+      "input": "What command should I run to have Ruff automatically fix all linting issues in my project?",
+      "context": null,
+      "expected": {
+        "contains": [
+          "ruff",
+          "check",
+          "--fix"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    },
+    {
+      "input": "How do I configure Ruff in pyproject.toml to ignore specific rules like unused imports in __init__.py files?",
+      "context": null,
+      "expected": {
+        "contains": [
+          "per-file-ignores",
+          "__init__.py",
+          "F401",
+          "tool.ruff"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    },
+    {
+      "input": "Set up a complete Ruff configuration in pyproject.toml for a FastAPI project that includes linting, import sorting, and formatting, and show me how to run all checks with auto-fix using uv.",
+      "context": null,
+      "expected": {
+        "contains": [
+          "[tool.ruff]",
+          "uv run",
+          "ruff check",
+          "ruff format",
+          "select"
+        ]
+      },
+      "output_file": null,
+      "validator": null,
+      "validator_config": null
+    }
+  ]
+}

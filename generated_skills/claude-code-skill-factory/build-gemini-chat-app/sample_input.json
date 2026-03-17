@@ -1,0 +1,13 @@
+{
+  "project_name": "my-gemini-chat",
+  "gemini_model": "gemini-1.5-flash",
+  "styling": "plain-css",
+  "features": [
+    "multi-turn conversation with history",
+    "real-time SSE streaming",
+    "stop-generation button"
+  ],
+  "python_version": "3.11",
+  "backend_port": 8000,
+  "frontend_port": 5173
+}

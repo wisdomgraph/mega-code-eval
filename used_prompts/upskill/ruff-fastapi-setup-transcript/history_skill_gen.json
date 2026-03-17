@@ -1,0 +1,98 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Create a skill document that teaches an AI agent how to: Add Ruff linting to my FastAPI project. I'm using uv and have a pyproject.toml. Fix any issues it finds automatically"
+        }
+      ],
+      "is_template": false
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "---\nname: ruff-fastapi-setup\ndescription: Add and configure Ruff linting for FastAPI projects using uv and pyproject.toml\n---\n\n# Adding Ruff to FastAPI Projects\n\n## Overview\n\nRuff is an extremely fast Python linter and formatter that replaces multiple tools (flake8, isort, black). This guide shows how to integrate Ruff into a FastAPI project managed with uv.\n\n## Installation\n\nAdd Ruff as a development dependency using uv:\n\n```bash\nuv add --dev ruff\n```\n\n## Configuration\n\nAdd Ruff configuration to your `pyproject.toml`:\n\n```toml\n[tool.ruff]\nline-length = 88\ntarget-version = \"py311\"  # Match your Python version\n\n[tool.ruff.lint]\nselect = [\n    \"E\",   # pycodestyle errors\n    \"W\",   # pycodestyle warnings\n    \"F\",   # pyflakes\n    \"I\",   # isort\n    \"N\",   # pep8-naming\n    \"UP\",  # pyupgrade\n    \"B\",   # flake8-bugbear\n]\nignore = [\n    \"E501\",  # line too long (handled by formatter)\n]\n\n[tool.ruff.lint.per-file-ignores]\n\"__init__.py\" = [\"F401\"]  # Allow unused imports in __init__\n\n[tool.ruff.format]\nquote-style = \"double\"\nindent-style = \"space\"\n```\n\n## Running Ruff\n\n### Check for issues\n```bash\nuv run ruff check .\n```\n\n### Auto-fix issues\n```bash\nuv run ruff check --fix .\n```\n\n### Format code\n```bash\nuv run ruff format .\n```\n\n### Combined workflow\n```bash\nuv run ruff check --fix . && uv run ruff format .\n```\n\n## FastAPI-Specific Settings\n\nFor FastAPI projects, consider these additional configurations:\n\n```toml\n[tool.ruff.lint.isort]\nknown-first-party = [\"app\"]  # Your app package name\nsection-order = [\"future\", \"standard-library\", \"third-party\", \"first-party\", \"local-folder\"]\n\n[tool.ruff.lint.pydocstyle]\nconvention = \"google\"  # Or \"numpy\", \"pep257\"\n```\n\n## Pre-commit Integration\n\nAdd to `.pre-commit-config.yaml`:\n\n```yaml\nrepos:\n  - repo: https://github.com/astral-sh/ruff-pre-commit\n    rev: v0.3.0\n    hooks:\n      - id: ruff\n        args: [--fix]\n      - id: ruff-format\n```\n\n## Best Practices\n\n1. Run `ruff check --fix` before committing code.\n2. Use `ruff format` to maintain consistent styling.\n3. Customize rules in `pyproject.toml` to match your team's preferences.\n4. Fix issues incrementally\u2014use `# noqa: CODE` comments sparingly for exceptions."
+        }
+      ],
+      "channels": {
+        "reasoning": [
+          {
+            "type": "text",
+            "text": "The user wants a skill document about adding Ruff linting to a FastAPI project that uses uv and pyproject.toml. The skill should teach:\n1. How to add Ruff as a dependency\n2. How to configure Ruff in pyproject.toml\n3. How to run Ruff to find issues\n4. How to fix issues automatically\n\nI need to create a markdown document with frontmatter that follows the format shown in the examples. The name should be lowercase with hyphens, description should be under 100 characters and one sentence, and the body should be 200-400 words with practical examples.\n\nLet me structure this:\n- Name: ruff-fastapi-setup\n- Description: Add and configure Ruff linting for FastAPI projects using uv and pyproject.toml\n- Body should include:\n  - Overview of what Ruff is\n  - Steps to add it with uv\n  - Configuration in pyproject.toml\n  - Running and auto-fixing commands\n  - Best practices"
+          }
+        ],
+        "anthropic-thinking-raw": [
+          {
+            "type": "text",
+            "text": "{\"signature\": \"EoYICkYICxgCKkCO6Pq8hf3UP5oI84/OSTQBYhpDKu1qBAtZxpv2aHHYJZZ1QkaGT7ojIQ6PII2xeuWViDbfubRZlwilZ3gebVR6EgxKzSBVZs3t2XWhVHAaDEd34VFy7Pqt3Av6lCIwHRifkWJf/dUObqhoY8bhsZ25quhrHqHJZxASRV2DrKpEprUPvvz+tvZcDOplv5i5Ku0GJ/Sq9uLSSYhfjgdls1sQ3CSp2gCPvzvcoSQPBzNgw6KIvRhlH3JhiDLFgsUFaS1E8xMLC12lVJlVP6h/UjQgtKVSlzPS6NrK3J5MhtR56LpiBhmc5B237mP0q0EvNZ9nJvRpuwFq0cOvoFp/6mM+MqXLfzHmKHnLVYGo5UEoZzMW+dyhU18PbFfxpTtdkSWaaX24VS9cGaJH5Xn2bzWHiuvQHjAm7OXrwMoy/SuA6q8eq99JM+6x/wD4qQATsOz5Uz3b+a9r9iULCVA2z0L1WSYm8rLhrXxiSB/OzxvNZTgctA5/S8bg93bBt/5elZQXMr2XZtr1jswRMZTFr5+lQsO6MVecwnqUN80XR1mrXvKdF8tSIJBXobNt/f+1RIpJreZpGdYACkZKNJG+6HuOYIh+vcLfEKpSFqRDkyLAIdECdZC1FyL6dzBAksf4rrUuiciNHpJQo+nonoTnhFlibQIE1nh4Vb6AiRSTN6H9v2UBzQntSZzplctxL5EB50tRcNIm4sTzhYEHKYYq7ibn8X2CejO9rkiw31I0EEmKx9Jr2kUJqN1WArmnqfq17NXrgN6RTsNFcDl6jSIIz06GK8Mgkcqmt29HjfNdRj2K0oWkRan3LQGj2mUrJBVobNc+WqM4/0eTfvDSbd0T6brtOIEzscrUzrwWnEE9J/60JuQdgMW1hvDDT8I80+IbWyGynJCgd5Ec32d3D8+OytUd4uzV6FxXLdI920uGiPk/yAqu407393XlEw0lvplB4perEbzSTvAK1MnsXhWYp3BzHl/qvkOmMUU22nmo3zHS20KAJgaWL/P0dk55uNp8dUgvHNZabrCSeEY32vKK5DrKq2wByt1rdBqXrghq7cmeBQhaLJkH9KYhp9ICHcYmgOjY3e6jeqkp3rcovRVrqGjxUBlTqcdw/iiw34DjzeNjLVdmu2rSCkB2zB/it4EA7kIAGQtZpP0FtpI7nFvqfV+zZGcfYxZfxDxQoyXZYvlkbLMBZuQTwsjkwdpJdbSVzVnsyY52+Txnz0tGGzT02XI0IKZuDgQCFAh9wiIAl4/8UlTq4o1nsrIe5mdsQyXbS94q1mU+nq2vWQ54dB7reZyzJtwNfyed272MZVY+NNbh31slfMJdyKbUXZ4MrTkP91uu8F1NvBZK9dqG7PI0nhgB\", \"thinking\": \"The user wants a skill document about adding Ruff linting to a FastAPI project that uses uv and pyproject.toml. The skill should teach:\\n1. How to add Ruff as a dependency\\n2. How to configure Ruff in pyproject.toml\\n3. How to run Ruff to find issues\\n4. How to fix issues automatically\\n\\nI need to create a markdown document with frontmatter that follows the format shown in the examples. The name should be lowercase with hyphens, description should be under 100 characters and one sentence, and the body should be 200-400 words with practical examples.\\n\\nLet me structure this:\\n- Name: ruff-fastapi-setup\\n- Description: Add and configure Ruff linting for FastAPI projects using uv and pyproject.toml\\n- Body should include:\\n  - Overview of what Ruff is\\n  - Steps to add it with uv\\n  - Configuration in pyproject.toml\\n  - Running and auto-fixing commands\\n  - Best practices\", \"type\": \"thinking\"}"
+          }
+        ],
+        "fast-agent-timing": [
+          {
+            "type": "text",
+            "text": "{\"start_time\": 468044.567283074, \"end_time\": 468067.068009188, \"duration_ms\": 22500.73}"
+          }
+        ],
+        "fast-agent-usage": [
+          {
+            "type": "text",
+            "text": "{\"turn\": {\"provider\": \"anthropic\", \"model\": \"claude-sonnet-4-5\", \"input_tokens\": 80, \"output_tokens\": 963, \"total_tokens\": 1043, \"timestamp\": 1773017455.7939599, \"cache_usage\": {\"cache_read_tokens\": 1749, \"cache_write_tokens\": 0, \"cache_hit_tokens\": 0, \"total_cache_tokens\": 1749, \"has_cache_activity\": true}, \"tool_use_tokens\": 0, \"reasoning_tokens\": 0, \"tool_calls\": 0, \"current_context_tokens\": 2792, \"effective_input_tokens\": 80, \"display_input_tokens\": 1829}, \"raw_usage\": {\"cache_creation\": {\"ephemeral_1h_input_tokens\": 0, \"ephemeral_5m_input_tokens\": 0}, \"cache_creation_input_tokens\": 0, \"cache_read_input_tokens\": 1749, \"inference_geo\": \"not_available\", \"input_tokens\": 80, \"iterations\": null, \"output_tokens\": 963, \"server_tool_use\": null, \"service_tier\": \"standard\", \"speed\": null}, \"summary\": {\"model\": \"claude-sonnet-4-5\", \"turn_count\": 1, \"cumulative_input_tokens\": 1829, \"cumulative_output_tokens\": 963, \"cumulative_billing_tokens\": 2792, \"cumulative_tool_use_tokens\": 0, \"cumulative_reasoning_tokens\": 0, \"cumulative_tool_calls\": 0, \"current_context_tokens\": 2792, \"context_window_size\": 200000, \"context_usage_percentage\": 1.396, \"cumulative_cache_read_tokens\": 1749, \"cumulative_cache_write_tokens\": 0, \"cumulative_cache_hit_tokens\": 0, \"cache_hit_rate_percent\": 48.88205701509223, \"cumulative_effective_input_tokens\": 80}}"
+          }
+        ]
+      },
+      "stop_reason": "endTurn",
+      "is_template": false
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Improve this skill based on failures:\n\nName: ruff-fastapi-setup\nDescription: Add and configure Ruff linting for FastAPI projects using uv and pyproject.toml\nBody: # Adding Ruff to FastAPI Projects\n\n## Overview\n\nRuff is an extremely fast Python linter and formatter that replaces multiple tools (flake8, isort, black). This guide shows how to integrate Ruff into a FastAPI project managed with uv.\n\n## Installation\n\nAdd Ruff as a development dependency using uv:\n\n```bash\nuv add --dev ruff\n```\n\n## Configuration\n\nAdd Ruff configuration to your `pyproject.toml`:\n\n```toml\n[tool.ruff]\nline-length = 88\ntarget-version = \"py311\"  # Match your Python version\n\n[tool.ruf...\n\nFailures:\n\n\nOutput a complete SKILL.md document with YAML frontmatter (name, description) and a markdown body.\nDo not wrap the output in code fences.\n"
+        }
+      ],
+      "is_template": false
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "---\nname: ruff-fastapi-setup\ndescription: Add and configure Ruff linting for FastAPI projects using uv and pyproject.toml\n---\n\n# Adding Ruff to FastAPI Projects\n\n## Overview\n\nRuff is an extremely fast Python linter and formatter that replaces flake8, isort, and black. This guide shows how to integrate Ruff into a FastAPI project managed with uv, configure it, and automatically fix common issues.\n\n## Step 1: Install Ruff\n\nAdd Ruff as a development dependency:\n\n```bash\nuv add --dev ruff\n```\n\nVerify installation:\n\n```bash\nuv run ruff --version\n```\n\n## Step 2: Add Configuration\n\nAdd this to your `pyproject.toml`:\n\n```toml\n[tool.ruff]\nline-length = 88\ntarget-version = \"py311\"  # Adjust to your Python version\n\n[tool.ruff.lint]\nselect = [\n    \"E\",   # pycodestyle errors\n    \"W\",   # pycodestyle warnings  \n    \"F\",   # pyflakes\n    \"I\",   # isort (import sorting)\n    \"UP\",  # pyupgrade\n    \"B\",   # flake8-bugbear\n]\nignore = [\"E501\"]  # Line length handled by formatter\n\n[tool.ruff.lint.isort]\nknown-first-party = [\"app\"]  # Replace with your package name\n\n[tool.ruff.lint.per-file-ignores]\n\"__init__.py\" = [\"F401\"]  # Unused imports OK in __init__\n\n[tool.ruff.format]\nquote-style = \"double\"\n```\n\n## Step 3: Run Initial Check\n\nCheck what issues exist:\n\n```bash\nuv run ruff check .\n```\n\n## Step 4: Auto-Fix Issues\n\nFix all auto-fixable issues:\n\n```bash\nuv run ruff check --fix .\n```\n\nFormat all code:\n\n```bash\nuv run ruff format .\n```\n\n## Step 5: Handle Remaining Issues\n\nReview any remaining errors that couldn't be auto-fixed:\n\n```bash\nuv run ruff check .\n```\n\nCommon manual fixes:\n- Unused imports: Remove them or add to `__init__.py`\n- Undefined names: Check for typos or missing imports\n- Redefined names: Rename variables to avoid conflicts\n\n## Complete Workflow\n\n```bash\n# One-liner to fix and format everything\nuv run ruff check --fix . && uv run ruff format .\n\n# Verify no issues remain\nuv run ruff check .\n```\n\n## VS Code Integration\n\nAdd to `.vscode/settings.json`:\n\n```json\n{\n  \"[python]\": {\n    \"editor.defaultFormatter\": \"charliermarsh.ruff\",\n    \"editor.formatOnSave\": true,\n    \"editor.codeActionsOnSave\": {\n      \"source.fixAll\": true,\n      \"source.organizeImports\": true\n    }\n  }\n}\n```\n\nInstall the Ruff VS Code extension for automatic formatting.\n\n## Troubleshooting\n\n**Too many errors?** Fix incrementally:\n```bash\nuv run ruff check --fix src/  # Fix one directory\n```\n\n**Need to ignore specific lines?**\n```python\n# noqa: F401  # Add comment to ignore specific rule\n```\n\n**Conflicts with existing tools?** Remove black/isort from dependencies\u2014Ruff replaces them.\n\n## Best Practices\n\n1. Run `ruff check --fix && ruff format` before every commit.\n2. Address errors promptly\u2014don't accumulate technical debt.\n3. Use CI to enforce linting (fail builds on errors).\n4. Customize rules gradually based on your team's needs."
+        }
+      ],
+      "channels": {
+        "reasoning": [
+          {
+            "type": "text",
+            "text": "The user wants me to improve the skill document based on failures, but they didn't provide any specific failures. They just cut off the body text with \"...\". \n\nSince no specific failures were mentioned, I should think about common issues that might occur when following such instructions:\n\n1. The `uv add --dev` command might not work in all uv versions or contexts\n2. Missing information about how to actually run the commands after setup\n3. No troubleshooting section\n4. Could be more explicit about what happens after installation\n5. Missing information about verifying the installation worked\n6. Could include a complete example workflow\n7. Should mention how to handle existing code with many issues\n8. Could add VS Code integration since that's common with FastAPI\n9. Should be clearer about the order of operations\n10. Could include what to do if auto-fix doesn't fix everything\n\nLet me create an improved version that addresses these potential issues and makes the instructions more foolproof."
+          }
+        ],
+        "anthropic-thinking-raw": [
+          {
+            "type": "text",
+            "text": "{\"signature\": \"EogJCkYICxgCKkCDREKGJ3py2c3C5vkmzlthcwg7iGlwFw7fzQ/XA4eGJ7RtxQAjtcME+y5zhNtifOGypBtcMGgcKVsQGLNGSLvdEgw1qYIqIJI6b30QhIkaDFwb1s4qFkJHhWnJjSIwLtx1RehPhLu9eBoRRBxwUpETtUXXHifUotqPFUbPWfcKIO7douCHfr/4XUIG14h/Ku8HblfzwZTLjUbnKj1nttW7oaRi+B3CzID7gDB+YmvsDbTGH50fiYGLqCcSYZVPL3QkC7NwJ7Z52U8aW2wVSfCEWvyFOxzuKvrrMxNRbmI0LwtLTzmJpaJmkpV7SI4FofJBZEBj1IdIWor+ZfFY8J+z8doXu2mmns4l+iU2BKBBLI9PE7RcAPQwha79mRcZ0vBMVTRKw+rklCpEFbF1SfD5829gx38qWy05vRM71/e/8g4ZNRZo0FLw+GlUHPmnb7hGeDGc8pqm0pD8mxCnk0DCIEJZ211R01SzFAqg4WzUrWGVusE+oTuWVWaap6kawrH+EDyomOpD9I20p29RYhjblV7yErZCOn6X5YhZHnN11R0qVKMreYTBqJoSKNf5hQi9DATolX1WAPW1PBIW3G5mBKg+i73K65BPUoQzdlQMLzOf2PsJ1DPk8EzBSg3aStcg5YoW+Bv/WzlyPxsRlawXTsbDIV/ERxkjHZwVt9r9Ss6B9oAw2pdNDtDx1OJYMlUh57aJFx1bRDmcmE8DkOx48FWs87MOYiIFYNeF0NHlkCWYB+fBo2YlJucI4URx3ePKx1jrKlMkd7orSh9elAOtchiGbU9iDBM79oLwJ0AE23BLwEX/jckhdC2RVCC8KIwHMEm+q9YNe3S4RMlCU1nLH2zd20iXDAEsz+Te0ctm7kyh1f0WikIYNAjwYyxcdKA/bzKgAN3qptXiCEyyYJpnreCe51kPRJ/KJH3nL0lhbvLmTtbsNeI45lFahwbAOOmQVTnMWLCgKr5V6Dny0JrddNG81UVf6Nl1oz18zDGcSXnFm4ti3VOyyYOJJL3BgSWXbMB8mJXIRHhZIT4RBfK9Ve29+BDE2NuKkcKiyK0F7Se5vpTeXjvTxghXdhtI61nB0YBIK/1yKqyDSDqUDuLPWBaIjLG5djx1vMCv6MuIw53xyJNc5EbG3aNiaU+Bczfjnql49UefaoIMm4AjrVSo4k/1hPH0GmiLJXwwVgRVHp7UvhwmRdinSuunTH58+9DCN3RVx6uBRiOeCjv9CpB/3NQ5Zo9ev86isgFvN2Zr2HUpsqhHbcn18NtBY78emobggNkIqyC1yW/U0zJrEdaFcgM0NgMEJmOKwRWoTf4JJio01bINMtVdKpdYTGYRS199BU9IP7jiKt8pd8gBxAM338TgcPGJB+pIkMGpM0R2H5BjlNmQGcOGQuDD0aZJYPiYo0VLu3cwueqrdLLOTBNT1tEHv+tjDTPow2lcify0n9NOAL5uAQeYoZuU4FIeh90rEc91J4wg7sOswjJHx5QGlzYg/yik4F3C07YDZsGTM+J1c3brEZyQkXslVl+/rvQYAQ==\", \"thinking\": \"The user wants me to improve the skill document based on failures, but they didn't provide any specific failures. They just cut off the body text with \\\"...\\\". \\n\\nSince no specific failures were mentioned, I should think about common issues that might occur when following such instructions:\\n\\n1. The `uv add --dev` command might not work in all uv versions or contexts\\n2. Missing information about how to actually run the commands after setup\\n3. No troubleshooting section\\n4. Could be more explicit about what happens after installation\\n5. Missing information about verifying the installation worked\\n6. Could include a complete example workflow\\n7. Should mention how to handle existing code with many issues\\n8. Could add VS Code integration since that's common with FastAPI\\n9. Should be clearer about the order of operations\\n10. Could include what to do if auto-fix doesn't fix everything\\n\\nLet me create an improved version that addresses these potential issues and makes the instructions more foolproof.\", \"type\": \"thinking\"}"
+          }
+        ],
+        "fast-agent-timing": [
+          {
+            "type": "text",
+            "text": "{\"start_time\": 468179.398798972, \"end_time\": 468200.981529673, \"duration_ms\": 21582.73}"
+          }
+        ],
+        "fast-agent-usage": [
+          {
+            "type": "text",
+            "text": "{\"turn\": {\"provider\": \"anthropic\", \"model\": \"claude-sonnet-4-5\", \"input_tokens\": 1038, \"output_tokens\": 1108, \"total_tokens\": 2146, \"timestamp\": 1773017589.7083468, \"cache_usage\": {\"cache_read_tokens\": 1749, \"cache_write_tokens\": 0, \"cache_hit_tokens\": 0, \"total_cache_tokens\": 1749, \"has_cache_activity\": true}, \"tool_use_tokens\": 0, \"reasoning_tokens\": 0, \"tool_calls\": 0, \"current_context_tokens\": 3895, \"effective_input_tokens\": 1038, \"display_input_tokens\": 2787}, \"raw_usage\": {\"cache_creation\": {\"ephemeral_1h_input_tokens\": 0, \"ephemeral_5m_input_tokens\": 0}, \"cache_creation_input_tokens\": 0, \"cache_read_input_tokens\": 1749, \"inference_geo\": \"not_available\", \"input_tokens\": 1038, \"iterations\": null, \"output_tokens\": 1108, \"server_tool_use\": null, \"service_tier\": \"standard\", \"speed\": null}, \"summary\": {\"model\": \"claude-sonnet-4-5\", \"turn_count\": 1, \"cumulative_input_tokens\": 2787, \"cumulative_output_tokens\": 1108, \"cumulative_billing_tokens\": 3895, \"cumulative_tool_use_tokens\": 0, \"cumulative_reasoning_tokens\": 0, \"cumulative_tool_calls\": 0, \"current_context_tokens\": 3895, \"context_window_size\": 200000, \"context_usage_percentage\": 1.9475, \"cumulative_cache_read_tokens\": 1749, \"cumulative_cache_write_tokens\": 0, \"cumulative_cache_hit_tokens\": 0, \"cache_hit_rate_percent\": 38.55820105820106, \"cumulative_effective_input_tokens\": 1038}}"
+          }
+        ]
+      },
+      "stop_reason": "endTurn",
+      "is_template": false
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+I have a React + FastAPI chat app using Gemini and OpenAI. I want to add multiple AI agents in the sidebar (General, Nutrition, Weekend Planner, and Food Suggester) that each have their own system prompt. The user should be able to switch between them.

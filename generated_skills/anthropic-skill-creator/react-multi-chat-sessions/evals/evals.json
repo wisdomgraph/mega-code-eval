@@ -1,0 +1,23 @@
+{
+  "skill_name": "react-multi-session-chat",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "I have a basic React chat app with a single conversation. The app has App.jsx with a messages useState array and a ChatWindow component that displays messages and has an input. Add multi-session support so I can have multiple chats and switch between them. History should persist after page refresh using localStorage. No database needed.",
+      "expected_output": "Modified App.jsx with sessions array, localStorage persistence, and a new sidebar component for session switching",
+      "files": ["App.jsx.starter", "ChatWindow.jsx.starter"]
+    },
+    {
+      "id": 1,
+      "prompt": "My React chat app uses OpenAI's streaming API to get responses. I have an App.jsx that manages messages state and calls the OpenAI API with streaming. I want to add a sidebar where users can create new chat sessions, switch between them, and delete old ones. Everything should be saved in localStorage so it survives refresh.",
+      "expected_output": "Modified App.jsx preserving streaming logic, adding session management with localStorage, and a sidebar component",
+      "files": ["App.jsx.starter"]
+    },
+    {
+      "id": 2,
+      "prompt": "I have a React chat app that uses Zustand for state management. The store has a messages array and addMessage action. I need to add support for multiple conversation threads with a session picker in the UI. Chat history should survive page refresh using localStorage.",
+      "expected_output": "Modified Zustand store with sessions support and localStorage persistence, updated App.jsx with session picker UI",
+      "files": ["store.js.starter", "App.jsx.starter"]
+    }
+  ]
+}

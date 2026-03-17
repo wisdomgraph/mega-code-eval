@@ -1,0 +1,16 @@
+{
+  "app_description": "React 18 chat app using the OpenAI API. Currently has a single chat window. No backend persistence.",
+  "state_manager_preference": "useReducer",
+  "react_version": "18",
+  "session_limit": "unlimited",
+  "existing_message_shape": {
+    "role": "user | assistant",
+    "content": "string"
+  },
+  "requirements": [
+    "Multiple named chat sessions",
+    "Switch between sessions via a sidebar",
+    "Persist all sessions across page refreshes using localStorage",
+    "No backend or database"
+  ]
+}

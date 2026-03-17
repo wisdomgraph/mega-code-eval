@@ -1,0 +1,1 @@
+Add Ruff linting to my FastAPI project. I'm using uv and have a pyproject.toml. Fix any issues it finds automatically.

@@ -1,0 +1,9 @@
+batch_id,run_number,model,skill_name,score %,timestamp,passed,assertions_passed,assertions_total,input_tokens,output_tokens,total_tokens,conversation_span_ms,llm_time_ms,tool_time_ms,turns,tool_calls,tool_errors,mcp_calls,execute_calls,error_message,session_id,session_history_file
+2026_03_09_14_15,1,haiku,build-gemini-chat-app,80,2026-03-09T14:17:35.059824,False,4,5,7233,15023,22256,97128.64,97128.64,0.0,5,0,0,0,0,,,
+2026_03_09_14_15,1,sonnet,build-gemini-chat-app,100,2026-03-09T14:30:18.367690,True,5,5,338,59199,59537,763248.88,763248.88,0.0,5,0,0,0,0,,,
+2026_03_09_14_16,1,haiku,ruff-fastapi-setup,100,2026-03-09T14:17:32.378806,True,5,5,5841,6743,12584,49632.880000000005,49632.880000000005,0.0,5,0,0,0,0,,,
+2026_03_09_14_16,1,sonnet,ruff-fastapi-setup,100,2026-03-09T14:19:47.706737,True,5,5,326,7895,8221,135308.85,135308.85,0.0,5,0,0,0,0,,,
+2026_03_09_14_17,1,haiku,react-multi-chat-sessions,40,2026-03-09T14:18:34.415985,False,2,5,5753,14570,20323,81010.03,81010.03,0.0,5,0,0,0,0,,,
+2026_03_09_14_17,1,sonnet,react-multi-chat-sessions,40,2026-03-09T14:21:21.583315,False,2,5,308,12429,12737,167145.00999999998,167145.00999999998,0.0,5,0,0,0,0,,,
+2026_03_09_14_18,1,haiku,multi-agent-chat-interface,80,2026-03-09T14:19:52.108389,False,4,5,6474,15578,22052,101170.62,101170.62,0.0,5,0,0,0,0,,,
+2026_03_09_14_18,1,sonnet,multi-agent-chat-interface,80,2026-03-09T14:22:36.620840,False,4,5,329,11083,11412,164495.17,164495.17,0.0,5,0,0,0,0,,,

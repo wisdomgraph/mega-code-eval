@@ -1,0 +1,61 @@
+{
+  "project_structure": {
+    "root": "my-gemini-chat/",
+    "backend": [
+      "backend/pyproject.toml",
+      "backend/.env.example",
+      "backend/config.py",
+      "backend/chat.py",
+      "backend/main.py"
+    ],
+    "frontend": [
+      "frontend/package.json",
+      "frontend/vite.config.js",
+      "frontend/index.html",
+      "frontend/.env.example",
+      "frontend/src/main.jsx",
+      "frontend/src/App.jsx",
+      "frontend/src/ChatWindow.jsx",
+      "frontend/src/ChatWindow.css",
+      "frontend/src/useChatStream.js"
+    ],
+    "root_files": [
+      ".gitignore",
+      "SETUP.sh",
+      "README.md"
+    ]
+  },
+  "setup_commands": {
+    "backend": [
+      "cd backend",
+      "uv venv",
+      "uv sync",
+      "cp .env.example .env",
+      "uv run uvicorn main:app --reload --port 8000"
+    ],
+    "frontend": [
+      "cd frontend",
+      "npm install",
+      "cp .env.example .env.local",
+      "npm run dev"
+    ]
+  },
+  "api_endpoints": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "description": "Health check"
+    },
+    {
+      "method": "POST",
+      "path": "/chat/stream",
+      "description": "Stream Gemini reply via SSE",
+      "request_body": {
+        "history": [{"role": "user", "parts": ["Hello"]}, {"role": "model", "parts": ["Hi there!"]}],
+        "message": "Tell me a joke"
+      },
+      "response": "text/event-stream — token chunks followed by [DONE]"
+    }
+  ],
+  "status": "success"
+}

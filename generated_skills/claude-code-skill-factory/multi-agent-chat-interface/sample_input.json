@@ -1,0 +1,14 @@
+{
+  "agent_id": "nutritionist",
+  "message": "I want to lose 5kg in 2 months. I'm vegetarian and I go to the gym 3 times a week. Can you give me a weekly meal plan?",
+  "history": [
+    {
+      "role": "user",
+      "parts": ["Hi, I need some help with my diet."]
+    },
+    {
+      "role": "model",
+      "parts": ["Hello! I'd be happy to help you with your diet. To give you the best advice, could you tell me a bit more about your goals and any dietary restrictions you have?"]
+    }
+  ]
+}

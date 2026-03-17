@@ -1,0 +1,51 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Create a skill document that teaches an AI agent how to: I have a React chat app and I want users to be able to have multiple chat sessions and switch between them. The history should persist after a page refresh. No database needed"
+        }
+      ],
+      "is_template": false
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "---\nname: react-multi-chat-sessions\ndescription: Implement persistent multi-session chat functionality in React using localStorage\n---\n\n# React Multi-Session Chat with Persistence\n\n## Overview\n\nThis guide demonstrates how to build a multi-session chat interface in React where users can create, switch between, and persist chat conversations using browser localStorage.\n\n## Architecture\n\nUse a sessions object to manage multiple chats, with each session containing messages and metadata. Persist everything to localStorage on each update and restore on mount.\n\n## State Structure\n\n```javascript\nconst [sessions, setSessions] = useState({\n  'session-1': {\n    id: 'session-1',\n    name: 'General Chat',\n    messages: [{ id: 1, text: 'Hello!', sender: 'user', timestamp: Date.now() }],\n    createdAt: Date.now()\n  }\n});\nconst [activeSessionId, setActiveSessionId] = useState('session-1');\n```\n\n## Core Implementation\n\n```javascript\nimport { useState, useEffect } from 'react';\n\nconst STORAGE_KEY = 'chat-sessions';\n\nfunction ChatApp() {\n  const [sessions, setSessions] = useState(() => {\n    // Load from localStorage on mount\n    const saved = localStorage.getItem(STORAGE_KEY);\n    return saved ? JSON.parse(saved) : {\n      'session-1': {\n        id: 'session-1',\n        name: 'Chat 1',\n        messages: [],\n        createdAt: Date.now()\n      }\n    };\n  });\n  \n  const [activeSessionId, setActiveSessionId] = useState(() => {\n    const saved = localStorage.getItem(STORAGE_KEY);\n    if (saved) {\n      const parsed = JSON.parse(saved);\n      return Object.keys(parsed)[0];\n    }\n    return 'session-1';\n  });\n\n  // Persist to localStorage whenever sessions change\n  useEffect(() => {\n    localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));\n  }, [sessions]);\n\n  const createSession = () => {\n    const newId = `session-${Date.now()}`;\n    setSessions(prev => ({\n      ...prev,\n      [newId]: {\n        id: newId,\n        name: `Chat ${Object.keys(prev).length + 1}`,\n        messages: [],\n        createdAt: Date.now()\n      }\n    }));\n    setActiveSessionId(newId);\n  };\n\n  const sendMessage = (text) => {\n    setSessions(prev => ({\n      ...prev,\n      [activeSessionId]: {\n        ...prev[activeSessionId],\n        messages: [\n          ...prev[activeSessionId].messages,\n          {\n            id: Date.now(),\n            text,\n            sender: 'user',\n            timestamp: Date.now()\n          }\n        ]\n      }\n    }));\n  };\n\n  const deleteSession = (sessionId) => {\n    setSessions(prev => {\n      const updated = { ...prev };\n      delete updated[sessionId];\n      return updated;\n    });\n    // Switch to another session if deleting active one\n    if (sessionId === activeSessionId) {\n      const remainingSessions = Object.keys(sessions).filter(id => id !== sessionId);\n      setActiveSessionId(remainingSessions[0] || null);\n    }\n  };\n\n  return (\n    <div className=\"chat-app\">\n      <SessionList \n        sessions={sessions}\n        activeId={activeSessionId}\n        onSelect={setActiveSessionId}\n        onCreate={createSession}\n        onDelete={deleteSession}\n      />\n      <ChatWindow \n        session={sessions[activeSessionId]}\n        onSendMessage={sendMessage}\n      />\n    </div>\n  );\n}\n```\n\n## Session List Component\n\n```javascript\nfunction SessionList({ sessions, activeId, onSelect, onCreate, onDelete }) {\n  return (\n    <div className=\"session-list\">\n      <button onClick={onCreate}>+ New Chat</button>\n      {Object.values(sessions).map(session => (\n        <div \n          key={session.id}\n          className={activeId === session.id ? 'active' : ''}\n          onClick={() => onSelect(session.id)}\n        >\n          {session.name}\n          <button onClick={(e) => {\n            e.stopPropagation();\n            onDelete(session.id);\n          }}>\u00d7</button>\n        </div>\n      ))}\n    </div>\n  );\n}\n```\n\n## Best Practices\n\n1. **Initialize from localStorage** \u2013 Use lazy initial state to avoid unnecessary reads.\n2. **Debounce writes** \u2013 For large chat histories, consider debouncing localStorage updates.\n3. **Handle quota errors** \u2013 Wrap localStorage calls in try-catch to handle quota exceeded errors.\n4. **Validate stored data** \u2013 Check that loaded data has expected structure before using it.\n5. **Limit storage size** \u2013 Consider limiting messages per session or total sessions to prevent hitting localStorage limits (typically 5-10MB).\n\n## Common Pitfalls\n\n- Don't store functions or non-serializable data in sessions.\n- Always provide fallback values when loading from storage.\n- Remember localStorage is synchronous\u2014avoid storing huge objects."
+        }
+      ],
+      "channels": {
+        "reasoning": [
+          {
+            "type": "text",
+            "text": "The user wants a skill document that teaches how to implement multiple chat sessions with persistence in a React app, using local storage (no backend). \n\nLet me create a clear, practical skill document with:\n1. A good name (like \"react-multi-chat-sessions\" or \"persist-chat-sessions-react\")\n2. A concise description\n3. Overview of the approach\n4. Implementation steps with code examples\n5. Best practices\n\nI'll focus on:\n- Managing multiple chat sessions with state\n- Persisting to localStorage\n- Switching between sessions\n- Code examples showing the core patterns"
+          }
+        ],
+        "anthropic-thinking-raw": [
+          {
+            "type": "text",
+            "text": "{\"signature\": \"EtYFCkYICxgCKkCtl2Nzcrr5bT50yIkw5g3mJqyWiQ/N9T7M2G8AwiIZP/4o9Oi1eglynI1g/gnQFw3rz0HXlL+6Z7GfozAwpH5FEgwcu67SJ8Vxa7kjwUwaDI7/DobSfCQK1PSuziIwqbUaoiRuZ0H2l9cOxCwY/V3XkFZ4n7Ljlm6vTi7MFjPilr+yBZzfJOP/UfT/0zDmKr0EJ/rXd3Glj3pIy+V37QtxYipDs86d01QOr6xvGOECuIX0lny8FjK8z+eEnk8o/tpEnRD9vBWCuoAHV6NsaNFXN6ZSr3T0lc71OWLIxYBKXjKCB5QgKsLNs3VSfhHHUyRhx4T04UXt8cqZj8wqArWuwXJHpmA28eAFqAvWVhuK4lATn1GlYx8/44qiL4dwIJNGB/uBDt91vtFexBsc+DLR5x44/xUkbQ+2v4VSX2FqNdGRfudYa6H7CL/D/xNadpDxkdBfrHKs542I8TBvIJy7u38zNzjP5wJOvXB1rdjOXox6il56RSkU7XywsLmMeA4nJNTLagJ+UXH/ptHFZq43jYuB5Hc7Cnxi+h11YOSfCnXBvXwvMYUfyC2l7AxLoMYoMX/CfxNf1Q4npnPkxHEcCsslPxXysA3URcnTe5jxu6XJ9aSPf2Rg/OT92RC+5qfuIux3k8T/BIZKIC4eWtvIiGSnT/MW9SsNoFITP65U+FluGvYCEfL6hEUEpHRZPKxqvCG7MsxZIHoINgIXiCpoYKUSuhv2/qDzrr97NhLij58LUGbd0ij7y0mC92ETff1sOYvsBot4mkwHooK3sIjb2sM4Xzrpxgt76HoXvHadK5BS3gi3/JpbHf2/7LZ5Kd6xrhzx9CgUuN2wrwpR1Hju9xTmtGbK1mpqnxN5GjwhK2ycFYlHKDsOdL9E43PznEzFI3W6h3DvHFhpz2dNZFBM5ZBjFIrtTaZl97xfLUYEVkfTHHwYJR310e9wOJ/dGAE=\", \"thinking\": \"The user wants a skill document that teaches how to implement multiple chat sessions with persistence in a React app, using local storage (no backend). \\n\\nLet me create a clear, practical skill document with:\\n1. A good name (like \\\"react-multi-chat-sessions\\\" or \\\"persist-chat-sessions-react\\\")\\n2. A concise description\\n3. Overview of the approach\\n4. Implementation steps with code examples\\n5. Best practices\\n\\nI'll focus on:\\n- Managing multiple chat sessions with state\\n- Persisting to localStorage\\n- Switching between sessions\\n- Code examples showing the core patterns\", \"type\": \"thinking\"}"
+          }
+        ],
+        "fast-agent-timing": [
+          {
+            "type": "text",
+            "text": "{\"start_time\": 468095.127980701, \"end_time\": 468116.345027405, \"duration_ms\": 21217.05}"
+          }
+        ],
+        "fast-agent-usage": [
+          {
+            "type": "text",
+            "text": "{\"turn\": {\"provider\": \"anthropic\", \"model\": \"claude-sonnet-4-5\", \"input_tokens\": 83, \"output_tokens\": 1396, \"total_tokens\": 1479, \"timestamp\": 1773017505.0712929, \"cache_usage\": {\"cache_read_tokens\": 1749, \"cache_write_tokens\": 0, \"cache_hit_tokens\": 0, \"total_cache_tokens\": 1749, \"has_cache_activity\": true}, \"tool_use_tokens\": 0, \"reasoning_tokens\": 0, \"tool_calls\": 0, \"current_context_tokens\": 3228, \"effective_input_tokens\": 83, \"display_input_tokens\": 1832}, \"raw_usage\": {\"cache_creation\": {\"ephemeral_1h_input_tokens\": 0, \"ephemeral_5m_input_tokens\": 0}, \"cache_creation_input_tokens\": 0, \"cache_read_input_tokens\": 1749, \"inference_geo\": \"not_available\", \"input_tokens\": 83, \"iterations\": null, \"output_tokens\": 1396, \"server_tool_use\": null, \"service_tier\": \"standard\", \"speed\": null}, \"summary\": {\"model\": \"claude-sonnet-4-5\", \"turn_count\": 1, \"cumulative_input_tokens\": 1832, \"cumulative_output_tokens\": 1396, \"cumulative_billing_tokens\": 3228, \"cumulative_tool_use_tokens\": 0, \"cumulative_reasoning_tokens\": 0, \"cumulative_tool_calls\": 0, \"current_context_tokens\": 3228, \"context_window_size\": 200000, \"context_usage_percentage\": 1.614, \"cumulative_cache_read_tokens\": 1749, \"cumulative_cache_write_tokens\": 0, \"cumulative_cache_hit_tokens\": 0, \"cache_hit_rate_percent\": 48.84110583635856, \"cumulative_effective_input_tokens\": 83}}"
+          }
+        ]
+      },
+      "stop_reason": "endTurn",
+      "is_template": false
+    }
+  ]
+}
